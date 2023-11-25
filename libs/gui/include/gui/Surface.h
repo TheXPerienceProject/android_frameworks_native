@@ -909,10 +909,6 @@ protected:
     // Buffers that are successfully dequeued/attached and handed to clients
     std::unordered_set<int> mDequeuedSlots;
 
-    #ifdef ENABLE_MTK_GED_KPI
-    pid_t mPid;
-    bool mIsSurfaceFlinger;
-    #endif
 
     // Indicates whether this surface holds the mouse cursor, and subsequently determines whether
     // the GRALLOC_USAGE_CURSOR usage flag should be set on the buffer created when this surface is
@@ -925,6 +921,10 @@ protected:
 
     // The frame id of the last frame replaced by bufferQueueProducer::queueBuffer
     std::optional<uint64_t> mLastReplacedFrameId;
+
+    int32_t mGedPid = -1;
+    bool mGedIsSurfaceFlinger = false;
+    uint64_t mGedWndId = 0;
 };
 
 } // namespace android
